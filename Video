@@ -1,0 +1,25 @@
+#include <QApplication>
+#include <QListWidget>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+    
+    QListWidget menuList;
+    menuList.setWindowTitle("YouTube Video Menu");
+    
+    // Add items (These would be dynamically populated from the API)
+    menuList.addItem("C++ Tutorial for Beginners");
+    menuList.addItem("Advanced C++ Memory Management");
+    
+    // Connect click action to open link
+    QObject::connect(&menuList, &QListWidget::itemClicked, [](QListWidgetItem *item){
+        // Replace with actual URL logic mapped to your JSON data
+        QString url = "https://youtube.com" + item->text();
+        // system(("start " + url.toStdString()).c_str()); // Windows example
+    });
+
+    menuList.show();
+    return app.exec();
+}
